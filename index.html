@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Digital Safety | Think Before You Click</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    color: #172033;
+    line-height: 1.6;
+}
+
+/* NAVBAR */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: #101827;
+    color: white;
+    padding: 15px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #60a5fa;
+}
+
+/* GENERAL */
+
+section {
+    padding: 80px 7%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title h2 {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.section-title p {
+    color: #667085;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 24px;
+    margin: 6px;
+    border: none;
+    border-radius: 10px;
+    background: #2563eb;
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #1d4ed8;
+}
+
+.btn-dark {
+    background: #111827;
+}
+
+.btn-dark:hover {
+    background: #263244;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 88vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, #dbeafe, #f8fafc);
+}
+
+.hero-content {
+    max-width: 850px;
+}
+
+.hero h1 {
+    font-size: 60px;
+    line-height: 1.1;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: #2563eb;
+}
+
+.hero p {
+    font-size: 19px;
+    color: #526071;
+    margin-bottom: 25px;
+}
+
+/* CARDS */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    padding: 28px;
+    border-radius: 16px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+}
+
+.card h3 {
+    color: #2563eb;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #596579;
+}
+
+/* ABOUT */
+
+.about {
+    max-width: 900px;
+    margin: auto;
+    text-align: center;
+    font-size: 18px;
+}
+
+/* MATERI */
+
+.material-box {
+    max-width: 1000px;
+    margin: auto;
+}
+
+.material {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+}
+
+.material h3 {
+    color: #1d4ed8;
+    margin-bottom: 10px;
+}
+
+.warning {
+    margin-top: 15px;
+    padding: 15px;
+    border-left: 5px solid #f97316;
+    background: #fff7ed;
+    border-radius: 8px;
+}
+
+.safe {
+    margin-top: 15px;
+    padding: 15px;
+    border-left: 5px solid #22c55e;
+    background: #f0fdf4;
+    border-radius: 8px;
+}
+
+/* CHECKLIST */
+
+.checklist {
+    max-width: 850px;
+    margin: auto;
+}
+
+.check {
+    background: white;
+    padding: 20px;
+    margin: 12px 0;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+}
+
+/* EBOOK */
+
+.ebook-container {
+    max-width: 900px;
+    margin: auto;
+}
+
+.ebook {
+    background: #111827;
+    color: white;
+    padding: 50px 35px;
+    text-align: center;
+    border-radius: 20px;
+}
+
+.ebook h2 {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.ebook p {
+    color: #d1d5db;
+    margin-bottom: 20px;
+}
+
+/* QUIZ */
+
+.quiz-container {
+    max-width: 850px;
+    margin: auto;
+}
+
+.question {
+    background: white;
+    padding: 25px;
+    margin-bottom: 22px;
+    border-radius: 15px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.07);
+}
+
+.question h3 {
+    margin-bottom: 15px;
+}
+
+.option {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 14px;
+    margin: 8px 0;
+    border: 1px solid #d5dbe5;
+    border-radius: 9px;
+    background: #f8fafc;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.option:hover {
+    background: #eff6ff;
+}
+
+.option.correct {
+    background: #dcfce7;
+    border-color: #22c55e;
+}
+
+.option.wrong {
+    background: #fee2e2;
+    border-color: #ef4444;
+}
+
+.option:disabled {
+    cursor: default;
+}
+
+#result {
+    display: none;
+    margin-top: 25px;
+    padding: 25px;
+    border-radius: 15px;
+    background: #eff6ff;
+    text-align: center;
+}
+
+#result h3 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #101827;
+    color: white;
+    text-align: center;
+    padding: 35px;
+}
+
+footer p {
+    color: #b9c1ce;
+    margin-top: 7px;
+}
+
+/* MOBILE */
+
+@media(max-width:700px) {
+
+    header {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    section {
+        padding: 60px 5%;
+    }
+}
+</style>
+</head>
+
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<header>
+
+<div class="logo">
+🛡️ Digital Safety
+</div>
+
+<nav>
+<a href="#home">Beranda</a>
+<a href="#materi">Materi</a>
+<a href="#cek">Cek Penipuan</a>
+<a href="#ebook">E-Book</a>
+<a href="#kuis">Kuis</a>
+</nav>
+
+</header>
+
+
+<!-- ================= BERANDA ================= -->
+
+<section class="hero" id="home">
+
+<div class="hero-content">
+
+<h1>
+Think Before<br>
+<span>You Click.</span>
+</h1>
+
+<p>
+Kenali penipuan online, lindungi data pribadi,
+dan jadilah pengguna internet yang lebih aman.
+</p>
+
+<a href="#materi" class="btn">
+🚀 Mulai Belajar
+</a>
+
+<a href="#ebook" class="btn btn-dark">
+📖 Buka E-Book
+</a>
+
+</div>
+
+</section>
+
+
+<!-- ================= TENTANG ================= -->
+
+<section>
+
+<div class="section-title">
+
+<h2>Kenapa Digital Safety?</h2>
+
+<p>
+Internet memberikan banyak manfaat, tetapi juga memiliki risiko.
+</p>
+
+</div>
+
+
+<div class="about">
+
+<p>
+Perkembangan teknologi membuat aktivitas sehari-hari menjadi
+lebih mudah. Namun, semakin banyak aktivitas dilakukan secara
+online, semakin besar pula risiko terjadinya penipuan digital.
+</p>
+
+<br>
+
+<p>
+Website ini dibuat sebagai media edukasi agar masyarakat dapat
+mengenali tanda-tanda penipuan dan mengetahui langkah sederhana
+untuk melindungi diri di dunia digital.
+</p>
+
+</div>
+
+</section>
+
+
+<!-- ================= RISIKO ================= -->
+
+<section>
+
+<div class="section-title">
+
+<h2>⚠️ Kenali Risikonya</h2>
+
+</div>
+
+
+<div class="cards">
+
+<div class="card">
+<h3>🎣 Phishing</h3>
+<p>
+Tautan atau situs palsu yang berusaha memperoleh
+informasi pribadi atau data login.
+</p>
+</div>
+
+
+<div class="card">
+<h3>🎁 Hadiah Palsu</h3>
+<p>
+Tawaran hadiah yang meminta korban membayar atau
+memberikan data tertentu.
+</p>
+</div>
+
+
+<div class="card">
+<h3>👤 Akun Palsu</h3>
+<p>
+Pelaku menggunakan identitas palsu untuk mendapatkan
+kepercayaan korban.
+</p>
+</div>
+
+
+<div class="card">
+<h3>💸 Penipuan Transaksi</h3>
+<p>
+Modus yang mengarahkan korban untuk mengirim uang
+atau melakukan pembayaran secara tidak aman.
+</p>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= MATERI ================= -->
+
+<section id="materi">
+
+<div class="section-title">
+
+<h2>📚 Materi Digital Safety</h2>
+
+<p>
+Pelajari dasar-dasar menjaga keamanan saat menggunakan internet.
+</p>
+
+</div>
+
+
+<div class="material-box">
+
+
+<div class="material">
+
+<h3>1. Jangan Mudah Percaya</h3>
+
+<p>
+Jika mendapatkan pesan yang mengejutkan, membuat panik,
+atau menawarkan sesuatu yang terlalu bagus untuk menjadi
+kenyataan, jangan langsung percaya.
+</p>
+
+<div class="warning">
+⚠️ Berhenti sejenak sebelum mengambil keputusan.
+</div>
+
+</div>
+
+
+<div class="material">
+
+<h3>2. Lindungi Data Pribadi</h3>
+
+<p>
+Password, PIN, OTP, dan informasi keamanan lainnya
+merupakan data yang harus dijaga.
+</p>
+
+<div class="safe">
+🟢 Jangan memberikan kode OTP atau password kepada orang lain.
+</div>
+
+</div>
+
+
+<div class="material">
+
+<h3>3. Periksa Link</h3>
+
+<p>
+Sebelum membuka tautan atau memasukkan data ke sebuah
+website, periksa alamat dan sumber tautannya.
+</p>
+
+</div>
+
+
+<div class="material">
+
+<h3>4. Gunakan Password yang Aman</h3>
+
+<p>
+Gunakan password yang kuat dan sebisa mungkin berbeda
+untuk akun-akun penting.
+</p>
+
+</div>
+
+
+<div class="material">
+
+<h3>5. Aktifkan Verifikasi Dua Langkah</h3>
+
+<p>
+Autentikasi dua faktor dapat memberikan lapisan keamanan
+tambahan pada akun digital.
+</p>
+
+</div>
+
+
+<div class="material">
+
+<h3>6. Verifikasi Informasi</h3>
+
+<p>
+Jika seseorang mengaku sebagai teman, petugas, toko,
+atau organisasi dan meminta sesuatu yang mencurigakan,
+verifikasi melalui saluran resmi.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= CEK PENIPUAN ================= -->
+
+<section id="cek">
+
+<div class="section-title">
+
+<h2>🔍 Cek Apakah Pesan Mencurigakan</h2>
+
+<p>
+Gunakan checklist sederhana ini sebelum bertindak.
+</p>
+
+</div>
+
+
+<div class="checklist">
+
+<div class="check">
+☐ Apakah pengirimnya benar-benar orang atau organisasi yang saya kenal?
+</div>
+
+<div class="check">
+☐ Apakah pesan tersebut membuat saya terburu-buru?
+</div>
+
+<div class="check">
+☐ Apakah saya diminta memberikan password atau OTP?
+</div>
+
+<div class="check">
+☐ Apakah saya diminta mengirim uang?
+</div>
+
+<div class="check">
+☐ Apakah terdapat link yang tidak saya kenal?
+</div>
+
+<div class="check">
+☐ Apakah tawarannya terlalu bagus untuk menjadi kenyataan?
+</div>
+
+<div class="check">
+☐ Apakah informasi tersebut sudah saya verifikasi melalui sumber resmi?
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= TIPS ================= -->
+
+<section>
+
+<div class="section-title">
+
+<h2>🛡️ 7 Tips Aman di Internet</h2>
+
+</div>
+
+
+<div class="cards">
+
+<div class="card">
+<h3>01</h3>
+<p>Jaga password dan jangan membagikannya.</p>
+</div>
+
+<div class="card">
+<h3>02</h3>
+<p>Jangan pernah memberikan kode OTP.</p>
+</div>
+
+<div class="card">
+<h3>03</h3>
+<p>Periksa link sebelum mengklik.</p>
+</div>
+
+<div class="card">
+<h3>04</h3>
+<p>Jangan mudah percaya hadiah atau keuntungan besar.</p>
+</div>
+
+<div class="card">
+<h3>05</h3>
+<p>Gunakan password yang kuat.</p>
+</div>
+
+<div class="card">
+<h3>06</h3>
+<p>Aktifkan autentikasi dua faktor.</p>
+</div>
+
+<div class="card">
+<h3>07</h3>
+<p>Berhenti dan verifikasi sebelum bertindak.</p>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= EBOOK ================= -->
+
+<section id="ebook">
+
+<div class="ebook-container">
+
+<div class="ebook">
+
+<h2>📖 E-Book Digital Safety</h2>
+
+<p>
+Panduan 6 halaman mengenai cara mengenali dan
+mencegah penipuan online.
+</p>
+
+<a
+href="digital_safety.pdf"
+target="_blank"
+class="btn"
+>
+📚 Baca E-Book
+</a>
+
+<br>
+
+<p style="font-size:13px;margin-top:15px;">
+Pastikan file <b>digital_safety.pdf</b> berada
+di folder yang sama dengan index.html.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= KUIS ================= -->
+
+<section id="kuis">
+
+<div class="section-title">
+
+<h2>📝 Kuis Digital Safety</h2>
+
+<p>
+Uji pemahamanmu setelah mempelajari materi.
+</p>
+
+</div>
+
+
+<div class="quiz-container">
+
+
+<!-- SOAL 1 -->
+
+<div class="question">
+
+<h3>
+1. Apa yang harus dilakukan ketika menerima link mencurigakan?
+</h3>
+
+<button class="option" onclick="answer(this,false)">
+A. Langsung membukanya
+</button>
+
+<button class="option" onclick="answer(this,true)">
+B. Memeriksa sumber dan alamat link
+</button>
+
+<button class="option" onclick="answer(this,false)">
+C. Mengirimnya kepada semua teman
+</button>
+
+<button class="option" onclick="answer(this,false)">
+D. Memasukkan password
+</button>
+
+</div>
+
+
+<!-- SOAL 2 -->
+
+<div class="question">
+
+<h3>
+2. Informasi mana yang sebaiknya tidak diberikan kepada orang lain?
+</h3>
+
+<button class="option" onclick="answer(this,true)">
+A. Kode OTP
+</button>
+
+<button class="option" onclick="answer(this,false)">
+B. Hobi
+</button>
+
+<button class="option" onclick="answer(this,false)">
+C. Warna favorit
+</button>
+
+<button class="option" onclick="answer(this,false)">
+D. Makanan favorit
+</button>
+
+</div>
+
+
+<!-- SOAL 3 -->
+
+<div class="question">
+
+<h3>
+3. Apa ciri umum pesan penipuan?
+</h3>
+
+<button class="option" onclick="answer(this,false)">
+A. Informasinya selalu jelas
+</button>
+
+<button class="option" onclick="answer(this,true)">
+B. Meminta data atau uang secara mendesak
+</button>
+
+<button class="option" onclick="answer(this,false)">
+C. Tidak meminta apa pun
+</button>
+
+<button class="option" onclick="answer(this,false)">
+D. Selalu berasal dari teman
+</button>
+
+</div>
+
+
+<!-- SOAL 4 -->
+
+<div class="question">
+
+<h3>
+4. Apa fungsi autentikasi dua faktor?
+</h3>
+
+<button class="option" onclick="answer(this,false)">
+A. Menghapus password
+</button>
+
+<button class="option" onclick="answer(this,true)">
+B. Menambah lapisan keamanan akun
+</button>
+
+<button class="option" onclick="answer(this,false)">
+C. Membuat akun menjadi publik
+</button>
+
+<button class="option" onclick="answer(this,false)">
+D. Membagikan data
+</button>
+
+</div>
+
+
+<!-- SOAL 5 -->
+
+<div class="question">
+
+<h3>
+5. Jika seseorang meminta transfer uang secara mendadak,
+apa yang sebaiknya dilakukan?
+</h3>
+
+<button class="option" onclick="answer(this,false)">
+A. Langsung transfer
+</button>
+
+<button class="option" onclick="answer(this,true)">
+B. Verifikasi informasi terlebih dahulu
+</button>
+
+<button class="option" onclick="answer(this,false)">
+C. Memberikan PIN
+</button>
+
+<button class="option" onclick="answer(this,false)">
+D. Memberikan password
+</button>
+
+</div>
+
+
+<button class="btn" onclick="showScore()">
+🎯 Lihat Nilai
+</button>
+
+
+<div id="result"></div>
+
+</div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+<h2>🛡️ DIGITAL SAFETY</h2>
+
+<p>
+Think before you click.
+</p>
+
+<p>
+Media edukasi pencegahan penipuan online.
+</p>
+
+</footer>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+let score = 0;
+let answered = 0;
+
+
+/* JAWAB SOAL */
+
+function answer(button, correct) {
+
+    let question = button.parentElement;
+
+    if (question.dataset.done === "yes") {
+        return;
+    }
+
+    question.dataset.done = "yes";
+
+    let buttons = question.querySelectorAll(".option");
+
+    buttons.forEach(function(btn) {
+        btn.disabled = true;
+    });
+
+
+    if (correct) {
+
+        button.classList.add("correct");
+
+        score++;
+
+    } else {
+
+        button.classList.add("wrong");
+
+        buttons.forEach(function(btn) {
+
+            let code = btn.getAttribute("onclick");
+
+            if (code && code.includes("true")) {
+                btn.classList.add("correct");
+            }
+
+        });
+
+    }
+
+    answered++;
+
+}
+
+
+/* NILAI */
+
+function showScore() {
+
+    let result = document.getElementById("result");
+
+    result.style.display = "block";
+
+
+    if (answered < 5) {
+
+        result.innerHTML = `
+            <h3>⚠️ Belum selesai</h3>
+            <p>Jawab semua 5 soal terlebih dahulu.</p>
+        `;
+
+        return;
+    }
+
+
+    let finalScore = score * 20;
+
+
+    if (finalScore >= 80) {
+
+        result.innerHTML = `
+            <h3>🎉 Hebat!</h3>
+            <p>Nilai kamu:</p>
+            <h2>${finalScore}/100</h2>
+            <p>Kamu sudah memahami dasar Digital Safety.</p>
+        `;
+
+    } else if (finalScore >= 60) {
+
+        result.innerHTML = `
+            <h3>👍 Lumayan!</h3>
+            <p>Nilai kamu:</p>
+            <h2>${finalScore}/100</h2>
+            <p>Pelajari kembali materinya agar semakin paham.</p>
+        `;
+
+    } else {
+
+        result.innerHTML = `
+            <h3>📚 Yuk belajar lagi!</h3>
+            <p>Nilai kamu:</p>
+            <h2>${finalScore}/100</h2>
+            <p>Baca materi Digital Safety kemudian coba lagi.</p>
+        `;
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
